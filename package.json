@@ -1,0 +1,18 @@
+{
+  "name": "vice-station",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync-roles": "node scripts/sync-role-pool.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

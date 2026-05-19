@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VICE STATION — игровой сервер Space Station 14" />
+    <title>VICE STATION — Space Station 14</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-BAAepb-z.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DDAuGEfr.css">
+  </head>
+  <body>
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader__bg"></div>
+      <div class="preloader__matrix" aria-hidden="true"></div>
+      <div class="preloader__grid" aria-hidden="true">
+        <span class="preloader__line preloader__line--h preloader__line--ht"></span>
+        <span class="preloader__line preloader__line--h preloader__line--hm"></span>
+        <span class="preloader__line preloader__line--h preloader__line--hb"></span>
+        <span class="preloader__line preloader__line--h preloader__line--h18"></span>
+        <span class="preloader__line preloader__line--h preloader__line--h38"></span>
+        <span class="preloader__line preloader__line--h preloader__line--h62"></span>
+        <span class="preloader__line preloader__line--h preloader__line--h82"></span>
+        <span class="preloader__line preloader__line--v preloader__line--vl"></span>
+        <span class="preloader__line preloader__line--v preloader__line--v33"></span>
+        <span class="preloader__line preloader__line--v preloader__line--v66"></span>
+        <span class="preloader__line preloader__line--v preloader__line--vr"></span>
+        <span class="preloader__line preloader__line--v preloader__line--v12"></span>
+        <span class="preloader__line preloader__line--v preloader__line--v25"></span>
+        <span class="preloader__line preloader__line--v preloader__line--v75"></span>
+        <span class="preloader__line preloader__line--v preloader__line--v88"></span>
+        <span class="preloader__line preloader__line--diag preloader__line--d1"></span>
+        <span class="preloader__line preloader__line--diag preloader__line--d2"></span>
+      </div>
+      <div class="preloader__scan" aria-hidden="true"></div>
+      <div class="preloader__boot" aria-hidden="true">
+        <div class="preloader__boot-viewport">
+          <div class="preloader__boot-stream" id="preloader-boot-stream"></div>
+        </div>
+      </div>
+      <div class="preloader__bar-row" aria-hidden="true">
+        <div class="preloader__bar"><span class="preloader__bar-fill"></span></div>
+        <span class="preloader__pct" id="preloader-pct">0%</span>
+      </div>
+      <div class="preloader__frame">
+        <span class="preloader__corner preloader__corner--tl"></span>
+        <span class="preloader__corner preloader__corner--tr"></span>
+        <span class="preloader__corner preloader__corner--bl"></span>
+        <span class="preloader__corner preloader__corner--br"></span>
+        <span class="preloader__tick preloader__tick--t"></span>
+        <span class="preloader__tick preloader__tick--b"></span>
+        <span class="preloader__tick preloader__tick--l"></span>
+        <span class="preloader__tick preloader__tick--r"></span>
+      </div>
+      <div class="preloader__frame preloader__frame--inner" aria-hidden="true">
+        <span class="preloader__corner preloader__corner--inner preloader__corner--itl"></span>
+        <span class="preloader__corner preloader__corner--inner preloader__corner--itr"></span>
+        <span class="preloader__corner preloader__corner--inner preloader__corner--ibl"></span>
+        <span class="preloader__corner preloader__corner--inner preloader__corner--ibr"></span>
+        <span class="preloader__tick preloader__tick--inner preloader__tick--it"></span>
+        <span class="preloader__tick preloader__tick--inner preloader__tick--ib"></span>
+        <span class="preloader__tick preloader__tick--inner preloader__tick--il"></span>
+        <span class="preloader__tick preloader__tick--inner preloader__tick--ir"></span>
+      </div>
+      <div class="preloader__logo-wrap">
+        <div class="preloader__flash" aria-hidden="true"></div>
+        <p class="preloader__logo">VICE STATION</p>
+        <p class="preloader__sub">SPACE STATION 14</p>
+      </div>
+    </div>
+
+    <aside id="stats-monitor" class="stats-monitor" aria-label="Статистика сайта" aria-live="polite">
+      <p class="stats-monitor__head">МОНИТОР</p>
+      <dl class="stats-monitor__grid">
+        <div class="stats-monitor__cell">
+          <dt class="stats-monitor__label">Заходов</dt>
+          <dd class="stats-monitor__value" id="stat-visits">—</dd>
+        </div>
+        <div class="stats-monitor__cell">
+          <dt class="stats-monitor__label">Кликов</dt>
+          <dd class="stats-monitor__value" id="stat-clicks">—</dd>
+        </div>
+      </dl>
+      <p class="stats-monitor__hint" id="stat-hint"></p>
+    </aside>
+
+    <div id="wiki-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wiki-modal-title" hidden>
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__panel">
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрыть">&times;</button>
+        <h2 id="wiki-modal-title" class="modal__title">Вики</h2>
+        <p class="modal__text">СКОРО!</p>
+      </div>
+    </div>
+
+    <div id="app" class="app">
+      <header class="header hud-frame">
+        <div class="header__brand">
+          <span class="header__logo-mark" aria-hidden="true"></span>
+          <span class="header__logo-text">VICE STATION</span>
+        </div>
+        <nav class="header__nav" aria-label="Основная навигация">
+          <a class="header__link" href="#hero">Главная</a>
+          <button type="button" class="header__link header__link--btn wiki-link" data-wiki>Вики</button>
+          <a class="header__link" href="#server-rules">Правила</a>
+          <a class="header__link header__link--accent" href="https://github.com/gladstain/VICE-STATION" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="hero" class="hero hud-frame">
+          <div class="hero__inner">
+            <div class="hero__titles">
+              <p class="hero__eyebrow">Игровой сервер</p>
+              <h1 class="hero__title">VICE STATION</h1>
+              <p class="hero__tagline">Космическая станция. Хаос. Неон. Выживание.</p>
+            </div>
+            <div class="hero__actions">
+              <a class="btn btn--launcher" href="#start">КАК НАЧАТЬ ИГРАТЬ</a>
+              <a
+                class="btn btn--connect"
+                id="connect-btn"
+                href="https://discord.gg/JWEVbm8hFK"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ЗАЙТИ В discord</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="start" class="section section--dashboard">
+          <div class="section__head">
+            <h2 class="section__title">Быстрый переход</h2>
+            <span class="section__deco" aria-hidden="true"></span>
+          </div>
+          <div class="tile-grid">
+            <a class="tile tile--link" href="#server-rules">
+              <span class="tile__label">Раздел</span>
+              <span class="tile__name">Правила сервера</span>
+              <span class="tile__glow" aria-hidden="true"></span>
+            </a>
+            <div class="tile tile--locked" aria-disabled="true" tabindex="-1">
+              <span class="tile__label">Закон</span>
+              <span class="tile__name">Корпоративный Закон</span>
+              <span class="tile__glow" aria-hidden="true"></span>
+              <div class="tile__lock" aria-hidden="true">
+                <div class="tile__lock-dim"></div>
+                <div class="tile__tape">
+                  <span class="tile__tape-layer tile__tape-layer--a"></span>
+                  <span class="tile__tape-layer tile__tape-layer--b"></span>
+                </div>
+                <span class="tile__soon">СКОРО!</span>
+              </div>
+            </div>
+            <div class="tile tile--locked" aria-disabled="true" tabindex="-1">
+              <span class="tile__label">Справка</span>
+              <span class="tile__name">Контрабанда</span>
+              <span class="tile__glow" aria-hidden="true"></span>
+              <div class="tile__lock" aria-hidden="true">
+                <div class="tile__lock-dim"></div>
+                <div class="tile__tape">
+                  <span class="tile__tape-layer tile__tape-layer--a"></span>
+                  <span class="tile__tape-layer tile__tape-layer--b"></span>
+                </div>
+                <span class="tile__soon">СКОРО!</span>
+              </div>
+            </div>
+            <a class="tile tile--link tile--roles" href="#roles-showcase">
+              <span class="tile__label">Гайд</span>
+              <span class="tile__name">Роли</span>
+              <span class="tile__glow" aria-hidden="true"></span>
+            </a>
+          </div>
+        </section>
+
+        <section id="server-rules" class="section section--server-rules" aria-labelledby="server-rules-heading">
+          <div id="server-rules-index" class="server-rules hud-frame">
+            <h2 class="server-rules__page-title" id="server-rules-heading">Правила Сервера</h2>
+            <p class="server-rules__page-intro" id="server-rules-intro"></p>
+            <ul class="server-rules__toc" id="server-rules-toc"></ul>
+          </div>
+          <div id="server-rules-detail" class="server-rules server-rules--detail hud-frame" hidden>
+            <header class="server-rules__detail-header">
+              <h2 class="server-rules__page-title server-rules__page-title--detail" id="server-rules-detail-title"></h2>
+              <div class="server-rules__detail-actions">
+                <button type="button" class="server-rules-btn" id="server-rules-back">
+                  <span class="server-rules-btn__label">Назад</span>
+                </button>
+                <button type="button" class="server-rules-btn" id="server-rules-top">
+                  <span class="server-rules-btn__label">В начало</span>
+                </button>
+              </div>
+            </header>
+            <div class="server-rules__detail-lead" id="server-rules-detail-lead" hidden></div>
+            <div class="server-rules__detail-body" id="server-rules-detail-body"></div>
+          </div>
+        </section>
+
+        <section id="roles-showcase" class="section section--roles" aria-labelledby="roles-heading">
+          <div class="section__head">
+            <h2 class="section__title" id="roles-heading">Роли станции</h2>
+            <span class="section__deco" aria-hidden="true"></span>
+          </div>
+          <div class="roles-carousel hud-frame" data-roles-carousel>
+            <div class="roles-carousel__main">
+              <div class="roles-carousel__icons" id="roles-icons" role="tablist" aria-label="Отделы станции"></div>
+              <div class="roles-carousel__stage" id="roles-tabpanel" role="tabpanel" aria-label="Персонажи отдела">
+                <div class="roles-carousel__sprites" id="roles-sprites" aria-live="polite"></div>
+              </div>
+              <p class="roles-carousel__label" id="roles-dept-label"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--split" id="rules-tiles">
+          <div class="section__head section__head--row">
+            <h2 class="section__title">Новости и медиа</h2>
+          </div>
+          <div class="split-grid">
+            <article class="news-card hud-frame">
+              <h3 class="news-card__title">Последние изменения</h3>
+              <div class="news-card__body">
+                <div class="news-card__media" role="img" aria-label="Превью обновления"></div>
+                <div class="news-card__text">
+                  <p class="news-card__lead">Сборка станции обновлена: новые роли, баланс экономики и исправления багов шаттла.</p>
+                  <p class="news-card__meta">Обновлено: сегодня</p>
+                </div>
+              </div>
+            </article>
+            <div class="gallery">
+              <h3 class="gallery__title">Галерея</h3>
+              <div class="gallery__grid">
+                <div class="gallery__shot" style="--i: 1"></div>
+                <div class="gallery__shot" style="--i: 2"></div>
+                <div class="gallery__shot" style="--i: 3"></div>
+                <div class="gallery__shot" style="--i: 4"></div>
+                <div class="gallery__shot" style="--i: 5"></div>
+                <div class="gallery__shot" style="--i: 6"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>VICE STATION · Не аффилировано с официальным SS14 · 2026</p>
+      </footer>
+      <img
+        class="corner-mem"
+        src="/mem.png"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+        onerror="this.classList.add('corner-mem--hidden')"
+      />
+    </div>
+
+  </body>
+</html>
