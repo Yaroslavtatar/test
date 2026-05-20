@@ -1,7 +1,0 @@
-Спрайты для блока «Роли»:
-1) Положите PNG в папку `Exports` (рядом с `public`).
-2) Выполните: npm run sync-roles
-   — файлы скопируются в `public/export/` как pool-0.png, pool-1.png, …
-3) Сборка (`npm run build`) подхватит их автоматически.
-
-Тексты ролей правьте в `roles-ss14-data.js`.
